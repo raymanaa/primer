@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper:     #faf7ef;
+  --paper-2:   #f1ecdd;
+  --card:      #ffffff;
+
+  --ink:       #0e1614;
+  --ink-2:     #3b4643;
+  --ink-3:     #7a8480;
+  --ink-4:     #b7bdb8;
+
+  --line:      #dfd7c2;
+  --line-2:    #cfc5aa;
+
+  --accent:        #2f7a5a;
+  --accent-2:      #1f5b40;
+  --accent-soft:   #dff1e6;
+
+  --magenta:       #c33764;
+  --magenta-soft:  #fce0ea;
+  --sun:           #f4c842;
+  --sun-soft:      #fcf3d0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-magenta: var(--magenta);
+  --color-magenta-soft: var(--magenta-soft);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-dm-serif);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  background: var(--paper);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.55;
+  letter-spacing: -0.002em;
 }
+
+.display {
+  font-family: var(--font-display), "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+}
+.display-italic {
+  font-family: var(--font-display), "DM Serif Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+
+.label {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.mono {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 10px; border: 2px solid var(--paper); }
+
+::selection {
+  background: var(--sun-soft);
+  color: var(--ink);
+}
+
+.rule        { border: 0; height: 1px; background: var(--line); }
+.rule-thick  { border: 0; height: 2px; background: var(--ink); }
+
+@keyframes ships-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(195, 55, 100, 0.5); }
+  50%      { box-shadow: 0 0 0 6px rgba(195, 55, 100, 0); }
+}
+.ships-pulse { animation: ships-pulse 1.8s ease-out infinite; }
