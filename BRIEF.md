@@ -1,6 +1,6 @@
 # Primer — Content multiplication for PMMs
 
-> Portfolio project #9. One feature brief → release notes + help doc + demo script + sales enablement + customer email, all in one pass.
+>  One feature brief → release notes + help doc + demo script + sales enablement + customer email, all in one pass.
 
 ## M0 — Design direction (LOCKED)
 
